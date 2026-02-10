@@ -1,0 +1,35 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  app:
+    build: .
+    container_name: go-app
+    depends_on:
+      - redis
+    environment:
+      REDIS_ADDR: "redis:6379"
+      
+      LOG_LEVEL: "info"
+      LOG_JSON: "true"
+      
+      RATE_LIMIT_ALGORITHM: "token_bucket"
+      RATE_LIMIT_PREFIX: "ratelimit"
+      REQUESTS_PER_WINDOW: "100"
+      WINDOW_SIZE_SECONDS: "60"
+      BURST_SIZE: "10"
+      
+      # App
+      APP_ENV: "production"
+      
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

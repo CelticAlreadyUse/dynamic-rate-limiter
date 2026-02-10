@@ -31,5 +31,4 @@ rate-limiter/logs/
 Thumbs.db
 
 # Build artifacts
-rate-limiter
 /rate-limiter/cmd/server/server
