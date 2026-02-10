@@ -1,4 +1,4 @@
-## Rate Limiter Service (Doitpay Take Home)
+## Rate Limiter Service
 
 A Go HTTP service with a **Redis‑backed, distributed rate limiter**.  
 It demonstrates multiple rate‑limiting algorithms (fixed window, token bucket, hybrid), per‑client configuration, and integration as Gin middleware.
